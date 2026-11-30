@@ -6,11 +6,13 @@
     "bitmap",
     "image preview",
     "c array",
-    "monochrome",
-    "RGB565",
-    "BGR565",
     "pixel art",
-    "firmware"
+    "firmware",
+    "font",
+    "monochrome",
+    "1bpp",
+    "RGB565",
+    "BGR565"
   ],
   "description": "Preview 1bpp, RGB565 and BGR565 image arrays directly in C and C++ source code on hover.",
   "version": "1.2.0",
