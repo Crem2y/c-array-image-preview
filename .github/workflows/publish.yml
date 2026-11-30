@@ -1,17 +1,17 @@
 
-name: Publish to VS Code Marketplace
+name: Publish Extension
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 jobs:
   publish:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: read
+      contents: write
       id-token: write
 
     steps:
@@ -24,8 +24,38 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Validate version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Tag and package.json version mismatch."
+            exit 1
+          fi
+
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Publish to Marketplace
-        run: npx --yes --package=@vscode/vsce@latest vsce publish --oidc
+      - name: Package extension
+        run: |
+          npx --yes --package=@vscode/vsce@latest \
+            vsce package \
+            -o "c-array-image-preview-${VERSION}.vsix"
+
+      - name: Publish to VS Code Marketplace
+        run: |
+          npx --yes --package=@vscode/vsce@latest \
+            vsce publish --oidc \
+            --packagePath "c-array-image-preview-${VERSION}.vsix"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "c-array-image-preview-${VERSION}.vsix" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag
