@@ -1,6 +1,7 @@
 # C Array Image Preview for Visual Studio Code
 
-[View on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Crem2y.c-array-image-preview)
+[View on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Crem2y.c-array-image-preview) [![Installs](https://vsmarketplacebadges.dev/installs/crem2y.c-array-image-preview.svg)](https://marketplace.visualstudio.com/items?itemName=crem2y.c-array-image-preview)
+
 
 [Support me on Ko-fi!](https://ko-fi.com/crem2y)
 
